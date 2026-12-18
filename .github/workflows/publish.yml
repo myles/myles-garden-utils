@@ -72,8 +72,8 @@ jobs:
         name: ⚙️ Setup Vite+
         uses: voidzero-dev/setup-vp@v1.21.2
         with:
-          # semantic-release requires ^22.14.0 || >=24.10.0.
-          node-version: "24"
+          # semantic-release requires >=26.13.0.
+          node-version: "26"
           cache: true
           run-install: false
           registry-url: "https://registry.npmjs.org"
