@@ -13,6 +13,7 @@ export default defineConfig({
       title: "@myles-garden/utils",
       social: [
         { icon: "github", label: "GitHub", href: "https://github.com/myles/myles-garden-utils" },
+        { icon: "npm", label: "NPM", href: "https://www.npmjs.com/package/@myles-garden/utils" },
       ],
       plugins: [
         starlightChangelogs(),
