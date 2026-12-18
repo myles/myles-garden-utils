@@ -1,0 +1,36 @@
+name: Set up project
+description: Install Vite+, Node.js and dependencies, and sync the docs.
+
+inputs:
+  node-version:
+    description: Node.js version to install.
+    required: false
+    default: "24"
+  registry-url:
+    description: Registry to configure for auth. Empty means none.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+
+  steps:
+    - id: setup-vp
+      name: ⚙️ Setup Vite+
+      uses: voidzero-dev/setup-vp@v1.21.2
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: true
+        run-install: false
+        registry-url: ${{ inputs.registry-url }}
+
+    - id: install-dependencies
+      name: 📦 Install dependencies
+      shell: bash
+      run: vp install
+
+    # We need to sync astro so that the "check" step works.
+    - id: docs-sync
+      name: 📝 Run astro sync in the docs
+      shell: bash
+      run: vp run docs:sync

@@ -18,22 +18,9 @@ jobs:
         name: 📥 Checkout code
         uses: actions/checkout@v7
 
-      - id: setup-vp
-        name: ⚙️ Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.21.2
-        with:
-          node-version: "24"
-          cache: true
-          run-install: false
-
-      - id: install-dependencies
-        name: 📦 Install dependencies
-        run: vp install
-
-      # We need to sync astro so that the "check" step works.
-      - id: docs-sync
-        name: 📝 Run astro sync in the docs
-        run: vp run docs:sync
+      - id: setup-project
+        name: ⚙️ Set up project
+        uses: ./.github/actions/setup-project
 
       - id: check
         name: 🔍 Run format, lint, and type checks
