@@ -4,7 +4,16 @@
   "installCommand": "npm install --include=dev --workspaces --include-workspace-root",
   "buildCommand": "npm run build --workspace=@myles-garden/utils-docs",
   "outputDirectory": "dist",
-  "redirects": [{ "source": "/api", "destination": "/api/readme", "permanent": false }],
+  "redirects": [
+    { "source": "/api", "destination": "/api/readme/", "permanent": false },
+    { "source": "/api/", "destination": "/api/readme/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/_astro/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ],
   "git": {
     "deploymentEnabled": {
       "main": true,
