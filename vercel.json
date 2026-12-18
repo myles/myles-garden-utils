@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
-  "installCommand": "npm install --include=dev",
+  "installCommand": "npm install --include=dev --ignore-scripts && ls node_modules/.bin | grep -E '^(vp|astro)$'; ls node_modules/vite-plus/bin",
   "buildCommand": "npm run docs:build",
   "outputDirectory": "docs/dist"
 }
