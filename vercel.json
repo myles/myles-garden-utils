@@ -4,6 +4,7 @@
   "installCommand": "npm install --include=dev --workspaces --include-workspace-root",
   "buildCommand": "npm run build --workspace=@myles-garden/utils-docs",
   "outputDirectory": "dist",
+  "redirects": [{ "source": "/api", "destination": "/api/readme", "permanent": false }],
   "git": {
     "deploymentEnabled": {
       "main": true,
