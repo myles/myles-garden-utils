@@ -3,5 +3,12 @@
   "framework": "astro",
   "installCommand": "npm install --include=dev --workspaces --include-workspace-root",
   "buildCommand": "npm run build --workspace=@myles-garden/utils-docs",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": {
+      "main": true,
+      "docs/**": true,
+      "**": false
+    }
+  }
 }
