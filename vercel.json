@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
-  "installCommand": "npm install",
-  "buildCommand": "npm run docs:build",
-  "outputDirectory": "docs/dist"
+  "installCommand": "npm install --include=dev --workspaces --include-workspace-root",
+  "buildCommand": "npm run build --workspace=@myles-garden/utils-docs",
+  "outputDirectory": "dist"
 }
