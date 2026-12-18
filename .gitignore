@@ -11,5 +11,8 @@ dist
 .env.*
 !.env.example
 
+# vitest
+.vitest/
+
 # Vercel project link
 .vercel
