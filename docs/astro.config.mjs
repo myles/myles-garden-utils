@@ -2,6 +2,8 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import starlightTypeDoc, { typeDocSidebarGroup } from "starlight-typedoc";
+import starlightLlmsTxt from "starlight-llms-txt";
+import starlightChangelogs, { makeChangelogsSidebarLinks } from "starlight-changelogs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,6 +15,8 @@ export default defineConfig({
         { icon: "github", label: "GitHub", href: "https://github.com/myles/myles-garden-utils" },
       ],
       plugins: [
+        starlightChangelogs(),
+        starlightLlmsTxt(),
         starlightTypeDoc({
           // One module page per published subpath. The root entry only
           // re-exports these, so documenting it would duplicate every page.
@@ -32,7 +36,26 @@ export default defineConfig({
           typeDoc: { readme: "./api-overview.md", gitRevision: "main" },
         }),
       ],
-      sidebar: [typeDocSidebarGroup],
+      sidebar: [
+        typeDocSidebarGroup,
+        {
+          label: "Changelog",
+          items: [
+            ...makeChangelogsSidebarLinks([
+              {
+                type: "all",
+                base: "changelog",
+                label: "All",
+              },
+              {
+                type: "recent",
+                base: "changelog",
+                count: 10,
+              },
+            ]),
+          ],
+        },
+      ],
     }),
   ],
 });
