@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
-  "installCommand": "npm install --include=dev --ignore-scripts && ls node_modules/.bin | grep -E '^(vp|astro)$'; ls node_modules/vite-plus/bin",
+  "installCommand": "echo NODE_ENV=$NODE_ENV; npm config get omit include production workspaces; env | grep -iE '^npm_config_(omit|include|production|workspace|only|also)' ; npm install --include=dev --ignore-scripts; ls node_modules/.bin | grep -cE '^(vp|astro)$'",
   "buildCommand": "npm run docs:build",
   "outputDirectory": "docs/dist"
 }
